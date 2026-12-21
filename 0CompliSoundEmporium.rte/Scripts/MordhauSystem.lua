@@ -255,7 +255,7 @@ function Create(self)
 	
 	self.ParriedCooldownTimer = Timer();
 	
-	self.BlockStaminActingMaximum = self.BlockStaminaMaximum;
+	self.BlockStaminaActingMaximum = self.BlockStaminaMaximum;
 	
 	self.BlockStaminaEnabled = self.BlockStaminaMaximum > 0;
 	
@@ -1188,5 +1188,5 @@ end
 
 function OnSave(self)
 	self:SetNumberValue("Mordhau_EffectiveWoundCount", self.EffectiveWoundCount);
-	self:SetNumberValue("Mordhau_BlockStamina", self.EffectiveWoundCount);
+	self:SetNumberValue("Mordhau_BlockStamina", self.BlockStamina);
 end

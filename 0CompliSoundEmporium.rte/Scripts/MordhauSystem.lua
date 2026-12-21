@@ -726,7 +726,7 @@ function ThreadedUpdate(self)
 							end
 						end		
 						
-						local rayPos = rayPos + vecBetweenRays;					
+						rayPos = rayPos + vecBetweenRays;					
 					end
 				end
 			end			

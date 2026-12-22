@@ -488,6 +488,7 @@ function ThreadedUpdate(self)
 			if not self.CurrentPhaseData then
 				self.CurrentPhaseEndSoundPlayed = false;
 				self.CurrentPhaseStartSoundPlayed = false;
+				self.EnterPhaseCallbackDone = false;
 				self.PhaseTimer:Reset();		
 				self.CurrentPhaseData = {};
 				-- To support things in callbacks overriding values without overriding originals, we need a table copy:
@@ -779,6 +780,7 @@ function ThreadedUpdate(self)
 
 					self.CurrentPhaseEndSoundPlayed = false;
 					self.CurrentPhaseStartSoundPlayed = false;
+					self.EnterPhaseCallbackDone = false;
 					self.PhaseTimer:Reset();
 					
 					if self.DebugInfo then

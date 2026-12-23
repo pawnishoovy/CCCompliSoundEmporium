@@ -661,7 +661,10 @@ function ThreadedUpdate(self)
 							
 							-- CastAllMOsRay doesn't give us an easy LastRayHitPos, so we need this
 							self.LastHitTargetPosition = Vector(0, 0);
-							SceneMan:CastFindMORay(rayOrigin, rayVec, mo.ID, self.LastHitTargetPosition, 0, true, 0);
+							if not SceneMan:CastFindMORay(rayOrigin, rayVec, mo.ID, self.LastHitTargetPosition, 0, true, 0) then
+								-- The two rays don't always agree. Without this, the hit would count as being in the top left corner of the map.
+								self.LastHitTargetPosition = Vector(mo.Pos.X, mo.Pos.Y);
+							end
 							
 							if mo:IsInGroup("Shields") then
 								-- Prioritize this collision check, break the loop so we can't hit anything else this frame and accidentally override
